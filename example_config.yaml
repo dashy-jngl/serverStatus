@@ -1,0 +1,7 @@
+servers:
+  - name: google
+    host: 8.8.8.8
+    checks:
+      - type: http
+        url: https://google.com
+      - type: ping

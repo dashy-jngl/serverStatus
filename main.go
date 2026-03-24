@@ -18,7 +18,15 @@ var statusCmd = &cobra.Command{
 	Short: "Check the status of a server",
 	Run: func(cmd *cobra.Command, args []string) {
 			fmt.Println("Checking server status...")
-			// TODO load server configuration and check status
+			cfg, err := LoadConfig()
+			if err != nil {
+				fmt.Printf("Error loading config: %v\n", err)
+				return
+			}
+			fmt.Printf("Loaded config: %+v\n", cfg)
+			for _, s := range cfg.Servers {
+				fmt.Printf("Server: %s (%s) - %d checks\n", s.Name, s.Host, len(s.Checks))
+			}
 	},
 }
 
